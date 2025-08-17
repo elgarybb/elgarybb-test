@@ -1,0 +1,172 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>Test Rápido Adaptativo — Vida & Personalidad</title>
+<meta name="description" content="Test rápido que adapta preguntas y resultados según tu edad, personalidad, objetivos y contexto. Juega y descubre tu arquetipo." />
+<meta name="theme-color" content="#091425" />
+<link rel="icon" href="data:image/svg+xml;utf8,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='16' fill='%2359b3ff'/%3E%3Ctext x='50' y='62' font-size='46' text-anchor='middle' fill='white' font-family='system-ui,Arial'%3ET%3C/text%3E%3C/svg%3E" />
+<link rel="manifest" href="data:application/json,%7B%22name%22%3A%22Test%20R%C3%A1pido%20Adaptativo%22%2C%22short_name%22%3A%22TestVida%22%2C%22start_url%22%3A%22.%2Findex.html%22%2C%22display%22%3A%22standalone%22%2C%22background_color%22%3A%22%23091225%22%2C%22theme_color%22%3A%22%23091225%22%2C%22icons%22%3A%5B%7B%22src%22%3A%22data%3Aimage%2Fsvg%2Bxml%3Butf8%2C%3Csvg xmlns='http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='16' fill='%2359b3ff'/%3E%3Ctext x='50' y='62' font-size='46' text-anchor='middle' fill='white' font-family='system-ui%2CArial'%3ET%3C%2Ftext%3E%3C%2Fsvg%3E%22%2C%22sizes%22%3A%22100x100%22%2C%22type%22%3A%22image%2Fsvg%2Bxml%22%7D%5D%7D" />
+<style>
+  :root{--bg:#091425;--muted:#9fb3c6;--accent:#59b3ff;--ok:#6ee7b7;--warn:#ffd166;--bad:#ff7b72}
+  html,body{height:100%;margin:0;background:linear-gradient(180deg,#091425,#06101e);color:#e8f4ff;font-family:system-ui,-apple-system,Segoe UI,Roboto,Arial}
+  .wrap{max-width:900px;margin:0 auto;padding:18px}
+  header{display:flex;justify-content:space-between;align-items:center;gap:12px}
+  h1{font-size:20px;margin:0}
+  .card{background:linear-gradient(180deg,rgba(255,255,255,.05),rgba(255,255,255,.02));padding:14px;border-radius:12px;box-shadow:0 10px 28px rgba(0,0,0,.45);margin-top:14px}
+  label{display:block;color:var(--muted);font-size:14px;margin-top:8px}
+  input,select{width:100%;padding:10px;border-radius:10px;border:0;margin-top:6px;font-size:16px;background:rgba(255,255,255,0.02);color:inherit}
+  .row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+  .btn{background:var(--accent);color:#05253a;border:0;border-radius:10px;padding:10px 12px;font-weight:700;cursor:pointer}
+  .btn.small{padding:8px 10px;font-size:14px}
+  .muted{color:var(--muted);font-size:13px}
+  .progress{height:8px;background:#082234;border-radius:8px;overflow:hidden}
+  .progress>i{display:block;height:100%;background:linear-gradient(90deg,#59b3ff,#8bd0ff);width:0%}
+  .opts{display:grid;gap:8px;margin-top:10px}
+  .opt{background:#0d3049;color:#e8f4ff;border:0;padding:12px;border-radius:10px;font-weight:700;text-align:left;cursor:pointer}
+  .stats{display:grid;grid-template-columns:repeat(5,1fr);gap:8px;margin-top:12px}
+  .stat{background:rgba(255,255,255,.04);padding:10px;border-radius:10px;text-align:center}
+  .big{font-size:18px;font-weight:800}
+  footer{margin-top:16px;text-align:center;color:var(--muted);font-size:13px}
+  @media(max-width:560px){.stats{grid-template-columns:1fr 1fr 1fr}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <h1>Test Rápido Adaptativo</h1>
+    <div class="muted">10 decisiones · resultado inmediato</div>
+  </header>
+
+  <section id="welcome" class="card">
+    <div class="row" style="justify-content:space-between">
+      <div style="flex:1 1 260px">
+        <label>Tu nombre</label>
+        <input id="name" placeholder="Escribe tu nombre..." autocomplete="off" />
+      </div>
+      <div style="flex:1 1 160px">
+        <label>Edad</label>
+        <input id="age" type="number" min="10" max="99" placeholder="Ej. 24" />
+      </div>
+    </div>
+    <div class="row">
+      <div style="flex:1 1 180px">
+        <label>Género (opcional)</label>
+        <select id="gender"><option value="">Prefiero no decir</option><option value="f">Femenino</option><option value="m">Masculino</option><option value="x">No binario / Otro</option></select>
+      </div>
+      <div style="flex:1 1 220px">
+        <label>Personalidad</label>
+        <select id="personality"><option value="intro">Introvertida</option><option value="extra">Extrovertida</option><option value="analit">Analítica</option><option value="impul">Impulsiva</option></select>
+      </div>
+      <div style="flex:1 1 220px">
+        <label>Objetivo principal</label>
+        <select id="goal"><option value="seguridad">Seguridad/estabilidad</option><option value="crecer">Crecimiento/ambición</option><option value="relaciones">Relaciones/tribu</option><option value="bienestar">Bienestar/vida tranquila</option><option value="creatividad">Creatividad/impacto</option></select>
+      </div>
+    </div>
+    <div class="row">
+      <div style="flex:1 1 200px">
+        <label>Tolerancia al riesgo</label>
+        <select id="riesgo"><option value="baja">Baja</option><option value="media" selected>Media</option><option value="alta">Alta</option></select>
+      </div>
+      <div style="flex:1 1 200px">
+        <label>Situación económica</label>
+        <select id="eco"><option value="baja">Baja</option><option value="media" selected>Media</option><option value="alta">Alta</option></select>
+      </div>
+      <div style="flex:1 1 200px">
+        <label>Entorno</label>
+        <select id="entorno"><option value="ciudad">Ciudad</option><option value="pueblo">Pueblo</option><option value="rural">Rural</option><option value="exterior">Viviendo en el extranjero</option></select>
+      </div>
+    </div>
+
+    <div class="row" style="margin-top:10px">
+      <button id="start" class="btn">Empezar</button>
+      <button id="reset" class="btn small" style="background:#ff7b72;color:#05141f">Borrar datos</button>
+    </div>
+    <div class="muted" style="margin-top:6px">El test adapta preguntas y puntuaciones a tu perfil para darte un arquetipo más realista.</div>
+  </section>
+
+  <section id="game" class="card" style="display:none">
+    <div class="row" style="justify-content:space-between;align-items:center">
+      <div><div class="muted">Jugador</div><div id="player" class="big">—</div></div>
+      <div><div class="muted">Pregunta</div><div id="qNum" class="big">1 / 10</div></div>
+      <div style="min-width:200px"><div class="muted">Progreso</div><div class="progress"><i id="bar"></i></div></div>
+    </div>
+
+    <div class="stats">
+      <div class="stat"><div class="muted">Salud</div><div id="sHealth" class="big">100</div></div>
+      <div class="stat"><div class="muted">Energía</div><div id="sEnergy" class="big">50</div></div>
+      <div class="stat"><div class="muted">Dinero</div><div id="sMoney" class="big">50</div></div>
+      <div class="stat"><div class="muted">Relaciones</div><div id="sRelations" class="big">50</div></div>
+      <div class="stat"><div class="muted">Felicidad</div><div id="sHappy" class="big">50</div></div>
+    </div>
+
+    <div id="text" class="card" style="margin-top:12px;min-height:72px"></div>
+    <div id="options" class="opts"></div>
+  </section>
+
+  <section id="result" class="card" style="display:none">
+    <div class="row" style="justify-content:space-between;align-items:center">
+      <div>
+        <div class="muted">Tu arquetipo</div>
+        <div id="archTitle" class="big">—</div>
+      </div>
+      <div class="row">
+        <button id="again" class="btn small">Repetir</button>
+        <button id="download" class="btn small" style="background:#2aa16f">Compartir imagen</button>
+      </div>
+    </div>
+    <div id="archDesc" style="margin-top:10px"></div>
+    <div id="archTips" class="muted" style="margin-top:8px"></div>
+    <canvas id="card" width="800" height="460" style="display:none"></canvas>
+  </section>
+
+  <footer style="margin-top:18px;text-align:center" class="muted">Sube el archivo a Netlify o GitHub Pages para usarlo online. Si quieres, te lo subo yo y te doy el enlace.</footer>
+</div>
+
+<script>
+// ---------- Test adaptativo con factores de usuario ----------
+const TRAITS = ['RESP','AMB','EMP','RES','CRI'];
+const BASE = {RESP:0,AMB:0,EMP:0,RES:0,CRI:0};
+let st = {name:'', age:0, gender:'', personality:'intro', goal:'seguridad', riesgo:'media', eco:'media', entorno:'ciudad', i:0, traits:{...BASE}, health:100, energy:50, money:50, relations:50, happiness:50, pool:[]};
+
+function $(id){return document.getElementById(id)}
+function clamp(v,min,max){return Math.max(min,Math.min(max,v))}
+function save(){ if(st.name) localStorage.setItem('adapt_'+st.name, JSON.stringify(st)); }
+function load(n){ const r=localStorage.getItem('adapt_'+n); if(!r) return false; try{ st=JSON.parse(r); return true;}catch(e){return false;} }
+
+// Question pools (short) — will pick 10 adapted questions
+const POOLS = {
+  teen:[{t:"Exámenes importantes: te ofrecen una escapada con amigos.", o:[{k:'RESP',d:'Estudio y celebro luego',vis:{energy:-10,happiness:4}},{k:'EMP',d:'Voy pero organizo estudio',vis:{energy:-8,happiness:6}},{k:'CRI',d:'Voy y busco aprender algo nuevo',vis:{energy:-12,happiness:8}}]},{t:"Primer trabajo/voluntariado: ¿cómo actúas?", o:[{k:'AMB',d:'Pido tareas retadoras',vis:{energy:-8,relations:2}},{k:'RESP',d:'Cumplo lo asignado perfecto',vis:{happiness:1}},{k:'EMP',d:'Ayudo a otros para aprender en red',vis:{relations:6}}]}],
+  young:[{t:"Oferta en otra ciudad con buen sueldo pero lejos.", o:[{k:'AMB',d:'Acepto el reto',vis:{money:12,relations:-6,energy:-8}},{k:'RESP',d:'Lo pienso y pido remoto parcial',vis:{money:6}},{k:'EMP',d:'Rechazo; priorizo red cercana',vis:{relations:8,happiness:4}}]},{t:"Proyecto nocturno vs descanso.", o:[{k:'CRI',d:'Deduco 2h cada noche',vis:{energy:-12,happiness:6}},{k:'RESP',d:'Solo fines de semana',vis:{energy:-4}},{k:'RES',d:'Lo pauso para cuidarme',vis:{health:6,energy:6}}]}],
+  adult:[{t:"Subida de hipoteca/alquiler.", o:[{k:'RESP',d:'Recorto gastos y planifico',vis:{money:6,happiness:-2}},{k:'AMB',d:'Busco ingresos extra',vis:{money:10,energy:-10}},{k:'RES',d:'Negocio plazos',vis:{relations:2}}]},{t:"Conflicto trabajo-familia.", o:[{k:'EMP',d:'Priorizar tiempo de calidad',vis:{relations:10,happiness:4}},{k:'RESP',d:'Calendario y límites',vis:{energy:-4}},{k:'AMB',d:'Acelero carrera y compenso luego',vis:{money:8,relations:-6}}]}],
+  senior:[{t:"Decides en qué invertir tu tiempo principal.", o:[{k:'EMP',d:'Mentorizar y apoyar',vis:{relations:8,happiness:4}},{k:'CRI',d:'Proyecto creativo/legado',vis:{happiness:8,energy:-6}},{k:'RESP',d:'Rutina saludable',vis:{health:6}}]},{t:"Viaje largo con traslados incómodos.", o:[{k:'RES',d:'Lo preparo y adapto',vis:{energy:-10,happiness:8}},{k:'RESP',d:'Viaje corto y cómodo',vis:{happiness:4}},{k:'EMP',d:'Prefiero encuentros locales',vis:{relations:6}}]}],
+  general:[{t:"Escuchas un rumor sobre ti.", o:[{k:'RESP',d:'Aclaro con datos',vis:{energy:-10}},{k:'RES',d:'Ignoro y sigo',vis:{energy:-4}},{k:'AMB',d:'Lo uso para rendir más',vis:{energy:-12,money:4}}]},{t:"Cobrar ahora vs invertir.", o:[{k:'RESP',d:'Cobro ahora',vis:{money:12,happiness:2}},{k:'CRI',d:'Invierto riesgo',vis:{money:-10}},{k:'RESP',d:'Opción intermedia',vis:{money:5}}]},{t:"Colaboración creativa.", o:[{k:'CRI',d:'Me lanzo',vis:{energy:-10}},{k:'RESP',d:'Planteo condiciones',vis:{energy:-4}},{k:'RES',d:'Rechazo',vis:{energy:4}}]},{t:"Pedir apoyo profesional.", o:[{k:'RES',d:'Lo inicio ya',vis:{money:-8,health:6}},{k:'RESP',d:'Planifico',vis:{}},{k:'RES',d:'No creo que me sirva',vis:{relations:-3}}]}]
+};
+
+function ageBand(a){ if(a<18) return 'teen'; if(a<=30) return 'young'; if(a<=50) return 'adult'; return 'senior'; }
+
+function weightFor(s){ const w={RESP:1,AMB:1,EMP:1,RES:1,CRI:1}; if(s.goal==='seguridad'){ w.RESP+=0.5; w.RES+=0.2; } if(s.goal==='crecer'){ w.AMB+=0.6; w.CRI+=0.2; } if(s.goal==='relaciones'){ w.EMP+=0.7; } if(s.goal==='bienestar'){ w.RES+=0.4; w.RESP+=0.2; } if(s.goal==='creatividad'){ w.CRI+=0.7; } if(s.personality==='analit'){ w.RESP+=0.3; } if(s.personality==='impul'){ w.AMB+=0.3; w.CRI+=0.2; } if(s.personality==='intro'){ w.EMP-=0.1; w.RESP+=0.1; } if(s.personality==='extra'){ w.EMP+=0.2; w.AMB+=0.1; } if(s.riesgo==='baja'){ w.RESP+=0.3; w.CRI-=0.2; } if(s.riesgo==='alta'){ w.CRI+=0.3; w.AMB+=0.2; } if(s.eco==='baja'){ w.RESP+=0.2; } if(s.eco==='alta'){ w.AMB+=0.2; } if(s.entorno==='exterior'){ w.RES+=0.3; w.AMB+=0.1; } if(s.entorno==='rural'){ w.RES+=0.1; w.EMP+=0.1; } return w; }
+
+function pickQuestions(){ const band=ageBand(st.age); let pool = []; pool.push(...(POOLS[band]||[])); const gens = [...POOLS.general]; while(pool.length<10 && gens.length){ pool.push(gens.splice(Math.floor(Math.random()*gens.length),1)[0]); } const near = band==='young' ? POOLS.teen : band==='adult' ? POOLS.young : band==='senior' ? POOLS.adult : POOLS.young; let idx=0; while(pool.length<10 && idx<near.length){ pool.push(near[idx++]); } st.pool = pool.slice(0,10); }
+
+function start(){ const name=$('name').value.trim(); const age=parseInt($('age').value,10); if(name.length<2){alert('Pon un nombre (2+)');return;} if(!age||age<10||age>99){alert('Edad válida (10-99)');return;} st.name=name; st.age=age; st.gender=$('gender').value; st.personality=$('personality').value; st.goal=$('goal').value; st.riesgo=$('riesgo').value; st.eco=$('eco').value; st.entorno=$('entorno').value; if(!load(name)){ st.traits={...BASE}; st.i=0; st.health=100; st.energy=50; st.money=50; st.relations=50; st.happiness=50; } pickQuestions(); $('welcome').style.display='none'; $('game').style.display='block'; $('result').style.display='none'; $('player').textContent=st.name+' · '+st.age+' años'; render(); save(); }
+
+function render(){ $('qNum').textContent=(st.i+1)+' / '+st.pool.length; $('bar').style.width=Math.round((st.i/st.pool.length)*100)+'%'; const q=st.pool[st.i]; $('text').textContent=q.t; const box=$('options'); box.innerHTML=''; const w=weightFor(st); q.o.forEach((opt,idx)=>{ const b=document.createElement('button'); b.className='opt'; b.textContent=(idx+1)+'. '+opt.d; b.onclick=()=>choose(opt,w); box.appendChild(b); }); updateStats(); }
+
+function updateStats(){ $('sHealth').textContent=st.health; $('sEnergy').textContent=st.energy; $('sMoney').textContent=st.money; $('sRelations').textContent=st.relations; $('sHappy').textContent=st.happiness; }
+
+function choose(opt,w){ const k=opt.k; const gain=1*(w[k]||1); st.traits[k]=(st.traits[k]||0)+gain; const v=opt.vis||{}; st.health=clamp(st.health+(v.health||0),0,200); st.energy=clamp(st.energy+(v.energy||0),0,200); st.money=clamp(st.money+(v.money||0),0,99999); st.relations=clamp(st.relations+(v.relations||0),0,200); st.happiness=clamp(st.happiness+(v.happiness||0),0,200); st.i++; save(); if(st.i>=st.pool.length){ showResult(); } else { render(); } }
+
+function showResult(){ $('game').style.display='none'; $('result').style.display='block'; const arr=Object.entries(st.traits).sort((a,b)=>b[1]-a[1]); const top=arr[0][0]; const second=arr[1]?arr[1][0]:null; let title='',desc=''; if(top==='RESP'){title='Arquitecto Responsable';desc='Priorizas orden, seguridad y horizonte a largo plazo.';} if(top==='AMB'){title='Impulsor Ambicioso';desc='Te mueven el progreso y los desafíos.';} if(top==='EMP'){title='Conector Empático';desc='Relaciones y apoyo mutuo son tu motor.';} if(top==='RES'){title='Resiliente Estratégico';desc='Te recuperas y sigues adelante con foco.';} if(top==='CRI'){title='Creador Innovador';desc='Generas ideas y apuestas por lo distinto.';} if(second){ desc += ' Además tienes un matiz de '+(second==='RESP'?'responsabilidad':second==='AMB'?'ambición':second==='EMP'?'empatía':second==='RES'?'resiliencia':'creatividad')+'.'; } $('archTitle').textContent=title; $('archDesc').textContent=desc; $('archTips').textContent='Consejos: '+adviceFor(st,top); makeCard(title,desc,adviceFor(st,top)); save(); }
+
+function adviceFor(s,top){ const band=ageBand(s.age); const lines=[]; if(s.goal==='crecer') lines.push('Planifica metas trimestrales y revisa semanalmente.'); if(s.goal==='seguridad') lines.push('Automatiza ahorros y protege tu tiempo profundo.'); if(s.goal==='relaciones') lines.push('Agenda rituales sociales regulares.'); if(s.goal==='bienestar') lines.push('Prioriza sueño y descansos sin pantallas.'); if(s.goal==='creatividad') lines.push('Crea 30 min diarios sin editar.'); if(band==='teen') lines.push('Optimiza estudio activo (pomodoro + tests).'); if(band==='young') lines.push('Construye portafolio y red de mentores.'); if(band==='adult') lines.push('Define límites claros entre trabajo y vida.'); if(band==='senior') lines.push('Documenta y comparte tu experiencia.'); if(s.riesgo==='alta') lines.push('Usa reglas de riesgo: pérdida máxima controlada.'); if(s.riesgo==='baja') lines.push('Haz micro-experimentos reversibles para crecer.'); return lines.slice(0,4).join(' · '); }
+
+function makeCard(title,desc,tips){ const c=$('card'), ctx=c.getContext('2d'); ctx.fillStyle='#06202a'; ctx.fillRect(0,0,c.width,c.height); ctx.fillStyle='#eaf6ff'; ctx.font='28px system-ui'; ctx.fillText(title,30,60); ctx.fillStyle='#9fb3c6'; ctx.font='16px system-ui'; wrap(ctx,desc,30,96,740,22); wrap(ctx,'Consejos: '+tips,30,156,740,22); const stats=['Salud','Energía','Dinero','Relaciones','Felicidad']; const vals=[st.health,st.energy,st.money,st.relations,st.happiness]; ctx.fillStyle='#59b3ff'; ctx.font='14px system-ui'; stats.forEach((s,i)=>ctx.fillText(s+': '+vals[i],30,220+i*26)); }
+
+function wrap(ctx,text,x,y,maxW,lineH){ const w=text.split(' '); let line=''; for(let i=0;i<w.length;i++){ const t=line+w[i]+' '; if(ctx.measureText(t).width>maxW && i>0){ ctx.fillText(line,x,y); line=w[i]+' '; y+=lineH; } else { line=t; } } ctx.fillText(line,x,y); }
+
+$('start').onclick=start; $('reset').onclick=()=>{ if(confirm('¿Borrar datos guardados?')){ localStorage.clear(); location.reload(); } }; $('again').onclick=()=>{ st.i=0; st.traits={...BASE}; st.health=100; st.energy=50; st.money=50; st.relations=50; st.happiness=50; pickQuestions(); $('result').style.display='none'; $('game').style.display='block'; $('player').textContent=st.name+' · '+st.age+' años'; render(); save(); }; $('download').onclick=()=>{ const url=$('card').toDataURL('image/png'); const a=document.createElement('a'); a.href=url; a.download='mi_arquetipo.png'; document.body.appendChild(a); a.click(); a.remove(); };
+</script>
+</body>
+</html>
